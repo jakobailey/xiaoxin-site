@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    main.js — 交互总控
    ========================================================= */
 (() => {
@@ -430,6 +430,7 @@
     {
       tag: 'Gateway · 正在长',
       title: '星云智联',
+      image: 'assets/img/p1-gateway.jpg',
       desc: '一个网关，接住所有模型。换模型只改一个字段，其余代码不动。',
       tags: ['Python', 'API', 'LLM'],
       year: '2025',
@@ -447,6 +448,7 @@
     {
       tag: 'Agent · 自托管',
       title: 'OpenClaw',
+      image: 'assets/img/p2-agent.jpg',
       desc: '会自己决定调用什么工具的 Agent 运行时，接进你日常用的聊天窗口。',
       tags: ['Python', 'Agent', 'LLM'],
       year: '2025',
@@ -464,6 +466,7 @@
     {
       tag: 'Automation · 定时',
       title: 'AI 日报',
+      image: 'assets/img/p3-daily.jpg',
       desc: '醒来时，世界已经被压缩成一份读完就能上手的简报。',
       tags: ['Python', 'LLM', 'Cron'],
       year: '2025',
@@ -481,6 +484,7 @@
     {
       tag: 'AI · 数据',
       title: '盘后分析',
+      image: 'assets/img/p4-market.jpg',
       desc: '把公告、龙虎榜、资金流喂给模型，产出带结论的报告而不是表格。',
       tags: ['Python', 'API', 'AI'],
       year: '2025',
@@ -498,6 +502,7 @@
     {
       tag: 'Cloud · 自建',
       title: '私有云盘',
+      image: 'assets/img/p5-cloud.jpg',
       desc: '文件放在自己机器上，分享链接自己说了算。',
       tags: ['Docker', 'Nginx', 'Go'],
       year: '2025',
@@ -515,6 +520,7 @@
     {
       tag: 'Writing · 静态',
       title: '写字的地方',
+      image: 'assets/img/p6-blog.jpg',
       desc: '一个纯静态的笔记本，写完推上去就等于发布。',
       tags: ['Markdown', 'Static', 'CI'],
       year: '2024',
@@ -1027,4 +1033,5 @@
     'background:linear-gradient(90deg,#f45c92,#ffbcd4);color:#fff;padding:4px 8px;border-radius:6px 0 0 6px;font-weight:700',
     'background:#2a1520;color:#ffd9e7;padding:4px 8px;border-radius:0 6px 6px 0');
 })();
+
 
