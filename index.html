@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#fff5f8" />
+<title>游星 · AI Developer / Automation Builder / Cloud Engineer</title>
+<meta name="description" content="游星（xingo008）—— AI Developer / Automation Builder / Cloud Engineer。专注 AI 应用、自动化工作流、云服务器与 API 平台。" />
+<meta property="og:title" content="游星 · AI Developer / Automation Builder / Cloud Engineer" />
+<meta property="og:description" content="专注 AI 应用、自动化工作流、云服务器与 API 平台。持续探索 AI 如何提高效率，打造真正有价值的工具。" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffc9dc'/%3E%3Cstop offset='1' stop-color='%23f4568f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='24' r='7' fill='%23fff'/%3E%3Ccircle cx='24' cy='34' r='7' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='40' cy='34' r='7' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='32' cy='42' r='7' fill='%23fff' opacity='.5'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<!-- ============ 载入屏 ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <div class="loader__petals">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="loader__word">
+      <span>游</span><span>星</span>
+    </div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <div class="loader__pct"><b id="loaderPct">0</b>%</div>
+  </div>
+</div>
+
+<!-- ============ 背景层 ============ -->
+<canvas id="bg3d" class="bg3d" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true">
+  <span class="blob blob--1"></span>
+  <span class="blob blob--2"></span>
+  <span class="blob blob--3"></span>
+  <span class="blob blob--4"></span>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+<!-- ============ 光标 ============ -->
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"><i></i></div>
+
+<!-- ============ 滚动进度 ============ -->
+<div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+
+<!-- ============ 导航 ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#hero" data-magnetic>
+    <span class="brand__mark">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="10" r="4.4"/><circle cx="10" cy="17" r="4.4"/>
+        <circle cx="22" cy="17" r="4.4"/><circle cx="16" cy="23" r="4.4"/>
+      </svg>
+    </span>
+    <span class="brand__text">游星<em>.dev</em></span>
+  </a>
+
+  <nav class="nav__links" id="navLinks" aria-label="主导航">
+    <a href="#about" data-nav>关于</a>
+    <a href="#skills" data-nav>技能</a>
+    <a href="#work" data-nav>项目</a>
+    <a href="#journey" data-nav>历程</a>
+    <a href="#contact" data-nav>联系</a>
+    <i class="nav__pill" id="navPill"></i>
+  </nav>
+
+  <div class="nav__actions">
+    <button class="icon-btn" id="themeBtn" title="切换主题 (T)" aria-label="切换主题">
+      <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.4v2.6M12 19v2.6M2.4 12H5M19 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></g></svg>
+      <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="icon-btn icon-btn--wide" id="paletteBtn" title="命令面板 (Ctrl/⌘ + K)">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M16 16l4.4 4.4" stroke-linecap="round"/></svg>
+      <span>⌘K</span>
+    </button>
+    <a class="btn btn--ghost btn--sm" href="#contact" data-magnetic>聊聊 →</a>
+    <button class="burger" id="burger" aria-label="菜单"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero__stage" data-parallax="0.16">
+      <div class="hero__orb" id="heroOrb" data-parallax="0.34">
+        <canvas id="orbCanvas"></canvas>
+        <span class="orb__ring orb__ring--a"></span>
+        <span class="orb__ring orb__ring--b"></span>
+        <span class="orb__ring orb__ring--c"></span>
+        <span class="orb__ring orb__ring--d"></span>
+        <span class="orb__glow"></span>
+      </div>
+    </div>
+
+    <div class="hero__content">
+      <div class="eyebrow reveal" data-reveal="up">
+        <span class="dot"></span> 持续在线 <span id="uptime">—</span>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="line"><span class="w" data-reveal="up">把琐事</span></span>
+        <span class="line"><span class="w grad" data-reveal="up" data-delay="1">写成脚本</span></span>
+        <span class="line"><span class="w" data-reveal="up" data-delay="2">让它自己跑<em class="cursor-caret"></em></span></span>
+      </h1>
+
+      <p class="hero__sub reveal" data-reveal="up" data-delay="3">
+        我是 <b>游星</b>，一个喜欢把流程拆开重装的人。<br />
+        白天和模型、容器、接口打交道，晚上折腾自己那几台服务器。
+      </p>
+
+      <div class="hero__cta reveal" data-reveal="up" data-delay="4">
+        <a class="btn btn--primary" href="#work" data-magnetic data-ripple>
+          <span>看项目</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5.5 18.5 12 12 18.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="btn btn--glass" data-magnetic data-ripple id="sayHi">
+          <span>打个招呼</span><span class="spark">✳</span>
+        </button>
+      </div>
+
+      <dl class="hero__stats reveal" data-reveal="up" data-delay="5">
+        <div><dt data-count="2">0</dt><dd>年在做 AI</dd></div>
+        <div><dt data-count="6" data-suffix="+">0</dt><dd>在跑的系统</dd></div>
+        <div><dt data-count="24" data-suffix="/7">0</dt><dd>无人值守</dd></div>
+        <div><dt data-count="99" data-suffix=".9%">0</dt><dd>在线率</dd></div>
+      </dl>
+    </div>
+
+    <a class="hero__scroll" href="#about" aria-label="向下滚动">
+      <span>SCROLL</span><i></i>
+    </a>
+  </section>
+
+  <!-- ============ 走马灯 ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>AI / LLM</span><b>✳</b><span>Prompt Engineering</span><b>✳</b><span>OpenAI · Claude · Gemini</span><b>✳</b>
+      <span>Python</span><b>✳</b><span>Docker</span><b>✳</b><span>Linux 运维</span><b>✳</b>
+      <span>Nginx</span><b>✳</b><span>Vue</span><b>✳</b><span>自动化工作流</span><b>✳</b>
+      <span>AI / LLM</span><b>✳</b><span>Prompt Engineering</span><b>✳</b><span>OpenAI · Claude · Gemini</span><b>✳</b>
+      <span>Python</span><b>✳</b><span>Docker</span><b>✳</b><span>Linux 运维</span><b>✳</b>
+      <span>Nginx</span><b>✳</b><span>Vue</span><b>✳</b><span>自动化工作流</span><b>✳</b>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="section__head">
+      <span class="kicker reveal" data-reveal="up"><i>01</i> 关于</span>
+      <h2 class="section__title reveal" data-reveal="up" data-delay="1">
+        我喜欢把<em>手动</em>的东西，<br />变成<em>自己会跑</em>的东西。
+      </h2>
+    </div>
+
+    <div class="about">
+      <div class="about__text">
+        <p class="reveal" data-reveal="up">
+          我不是科班出身。学生物的，毕业后才真正开始写代码。
+          也正因为如此，我评判一件事的标准很直白：<b>它有没有让某个人少做一次重复劳动。</b>
+        </p>
+        <p class="reveal" data-reveal="up" data-delay="1">
+          所以我做的都是"能跑起来并且一直在跑"的东西 —— 一个每天都在推送的日报、
+          一个随时能用的接口网关、一台自己维护的机器。落地比漂亮重要，但两者并不冲突。
+        </p>
+        <ul class="chips reveal" data-reveal="up" data-delay="2">
+          <li>先能用，再好看</li><li>能自动就别手动</li><li>数据放自己手里</li><li>喜欢真在跑的东西</li>
+        </ul>
+        <div class="reveal" data-reveal="up" data-delay="3">
+          <a class="link-arrow" href="#contact">聊聊你的想法 <i>→</i></a>
+        </div>
+      </div>
+
+      <div class="about__cards">
+        <article class="flip reveal" data-reveal="right" data-tilt>
+          <div class="flip__inner">
+            <div class="flip__face flip__face--front">
+              <span class="flip__num">01</span>
+              <h3>跟模型打交道</h3>
+              <p>Prompt 设计 · 多模型调度<br />流式输出 · 结构化输出</p>
+            </div>
+            <div class="flip__face flip__face--back">
+              <h3>模型会撒谎，所以要有护栏</h3>
+              <p>把不确定的输出约束成确定的结构，再用校验兜底 —— 这才是能上生产的前提。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip reveal" data-reveal="right" data-delay="1" data-tilt>
+          <div class="flip__inner">
+            <div class="flip__face flip__face--front">
+              <span class="flip__num">02</span>
+              <h3>让流程自己走</h3>
+              <p>定时任务 · 事件触发<br />失败重试 · 降级兜底</p>
+            </div>
+            <div class="flip__face flip__face--back">
+              <h3>自动化最难的不是跑通</h3>
+              <p>是半年后它挂了你还能查到原因。所以日志、重试和降级，一开始就要留位置。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip reveal" data-reveal="right" data-delay="2" data-tilt>
+          <div class="flip__inner">
+            <div class="flip__face flip__face--front">
+              <span class="flip__num">03</span>
+              <h3>自己当地基</h3>
+              <p>Linux · 容器 · 反向代理<br />监控 · 备份 · 恢复</p>
+            </div>
+            <div class="flip__face flip__face--back">
+              <h3>自己搭的东西，出问题自己先知道</h3>
+              <p>比"等服务商恢复"更让人踏实的，是你能在十分钟内把服务拉回来。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section section--skills" id="skills">
+    <div class="section__head section__head--center">
+      <span class="kicker reveal" data-reveal="up"><i>02</i> 技能</span>
+      <h2 class="section__title reveal" data-reveal="up" data-delay="1">技术栈 · 一圈转给你看</h2>
+      <p class="section__desc reveal" data-reveal="up" data-delay="2">
+        悬停暂停 —— 这一圈标签是真的 3D，用 CSS transform 手写。
+      </p>
+    </div>
+
+    <div class="skills">
+      <div class="ring3d" id="ring3d" aria-hidden="true">
+        <div class="ring3d__stage" id="ringStage"></div>
+      </div>
+
+      <div class="skills__bars">
+        <div class="bar reveal" data-reveal="up">
+          <div class="bar__top"><span>AI / LLM 应用开发</span><b>93%</b></div>
+          <div class="bar__track"><i data-fill="93"></i></div>
+        </div>
+        <div class="bar reveal" data-reveal="up" data-delay="1">
+          <div class="bar__top"><span>Prompt Engineering</span><b>90%</b></div>
+          <div class="bar__track"><i data-fill="90"></i></div>
+        </div>
+        <div class="bar reveal" data-reveal="up" data-delay="2">
+          <div class="bar__top"><span>Python</span><b>89%</b></div>
+          <div class="bar__track"><i data-fill="89"></i></div>
+        </div>
+        <div class="bar reveal" data-reveal="up" data-delay="3">
+          <div class="bar__top"><span>Linux 服务器运维</span><b>87%</b></div>
+          <div class="bar__track"><i data-fill="87"></i></div>
+        </div>
+        <div class="bar reveal" data-reveal="up" data-delay="4">
+          <div class="bar__top"><span>Docker / 容器化</span><b>86%</b></div>
+          <div class="bar__track"><i data-fill="86"></i></div>
+        </div>
+        <div class="bar reveal" data-reveal="up" data-delay="5">
+          <div class="bar__top"><span>Vue / 前端开发</span><b>78%</b></div>
+          <div class="bar__track"><i data-fill="78"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="section" id="work">
+    <div class="section__head">
+      <span class="kicker reveal" data-reveal="up"><i>03</i> 项目</span>
+      <h2 class="section__title reveal" data-reveal="up" data-delay="1">点开任意一张卡片</h2>
+      <p class="section__desc reveal" data-reveal="up" data-delay="2">弹出式详情 · 3D 倾斜 · 手绘封面。</p>
+    </div>
+
+    <div class="work" id="workGrid"><!-- cards injected by JS --></div>
+  </section>
+
+  <!-- ============ JOURNEY ============ -->
+  <section class="section" id="journey">
+    <div class="section__head">
+      <span class="kicker reveal" data-reveal="up"><i>04</i> 历程</span>
+      <h2 class="section__title reveal" data-reveal="up" data-delay="1">一条一直在长的时间线</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline__line"><i id="tlBar"></i></div>
+
+      <article class="tl reveal" data-reveal="up">
+        <span class="tl__dot"></span>
+        <time>2024</time>
+        <h3>第一次觉得"这玩意儿能用"</h3>
+        <p>学生物的我，本来和代码没什么交集。直到用大模型把一个要手工整理两小时的表格，变成一段十分钟就跑完的脚本。</p>
+      </article>
+
+      <article class="tl reveal" data-reveal="up" data-delay="1">
+        <span class="tl__dot"></span>
+        <time>2024</time>
+        <h3>从"能跑"到"能一直跑"</h3>
+        <p>写脚本容易，让它半年后还在正常工作很难。这一年大部分时间在学怎么加日志、加重试、加监控 —— 也就是怎么让它别死。</p>
+      </article>
+
+      <article class="tl reveal" data-reveal="up" data-delay="2">
+        <span class="tl__dot"></span>
+        <time>2025</time>
+        <h3>受够了每家一套接口</h3>
+        <p>换一个模型就要重写一遍解析逻辑，实在受不了。于是把这件事一次性做掉：所有供应商收进同一个网关，上层只认一套协议。</p>
+      </article>
+
+      <article class="tl reveal" data-reveal="up" data-delay="3">
+        <span class="tl__dot"></span>
+        <time>2025</time>
+        <h3>把日常交给机器</h3>
+        <p>日报、行情、消息提醒、文件归档 —— 一件件搬进定时任务里。现在每天真正需要我动手的事情，比以前少了一大半。</p>
+      </article>
+
+      <article class="tl reveal" data-reveal="up" data-delay="4">
+        <span class="tl__dot tl__dot--now"></span>
+        <time>2026</time>
+        <h3>还在折腾，而且挺开心</h3>
+        <p>这个站点就是最新的一个实验品：手写 WebGL 星系、CSS 3D 标签云、零依赖。下次来可能又变样了。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section--contact" id="contact">
+    <div class="contact__card reveal" data-reveal="scale" data-tilt>
+      <div class="contact__glow" aria-hidden="true"></div>
+      <span class="kicker"><i>05</i> 联系</span>
+      <h2>有想法？<br /><em>一起把它做出来。</em></h2>
+      <p>AI 应用、自动化流程、服务器与 API 相关的问题，都欢迎直接找我。通常 24 小时内回复。</p>
+
+      <div class="contact__row">
+        <button class="mail" id="copyMail" data-ripple>
+          <span class="mail__label">EMAIL</span>
+          <span class="mail__val">youxing2003@gmail.com</span>
+          <span class="mail__hint">点击复制</span>
+        </button>
+        <div class="contact__socials">
+          <a href="https://github.com/xingo008" target="_blank" rel="noopener" data-magnetic>GitHub</a>
+          <a href="https://www.xincloud.top/" target="_blank" rel="noopener" data-magnetic>个人主页</a>
+          <a href="https://xincloud.top/" target="_blank" rel="noopener" data-magnetic>云盘</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__left">
+    <span class="brand__mark brand__mark--sm">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="10" r="4.4"/><circle cx="10" cy="17" r="4.4"/>
+        <circle cx="22" cy="17" r="4.4"/><circle cx="16" cy="23" r="4.4"/>
+      </svg>
+    </span>
+    <span>© <span id="year">2026</span> 游星 · Built with care</span>
+  </div>
+  <div class="foot__right">
+    <span class="icp">蜀ICP备2026031505号-2</span>
+    <button class="totop" id="toTop" aria-label="回到顶部">
+      <svg viewBox="0 0 24 24"><path d="M12 19V6M6 12l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</footer>
+
+<!-- ============ 弹出层：项目详情 ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" id="modalPanel">
+    <button class="modal__close" data-close aria-label="关闭">✕</button>
+    <div class="modal__media" id="modalMedia"></div>
+    <div class="modal__body">
+      <span class="modal__tag" id="modalTag"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <ul class="modal__list" id="modalList"></ul>
+      <div class="modal__meta" id="modalMeta"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 命令面板 ============ -->
+<div class="palette" id="palette" aria-hidden="true">
+  <div class="palette__backdrop" data-pclose></div>
+  <div class="palette__box">
+    <div class="palette__input">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M16 16l4.4 4.4" stroke-linecap="round"/></svg>
+      <input id="paletteInput" type="text" placeholder="输入命令或区块名…" autocomplete="off" spellcheck="false" />
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="palette__list" id="paletteList"></ul>
+    <div class="palette__foot"><span>↑↓ 选择</span><span>↵ 执行</span><span>ESC 关闭</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+<script src="assets/js/scene3d.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
