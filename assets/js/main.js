@@ -1,4 +1,4 @@
-﻿/* =========================================================
+/* =========================================================
    main.js — 交互总控
    ========================================================= */
 (() => {
@@ -14,7 +14,7 @@
   /* =======================================================
      0. 主题
   ======================================================= */
-  const THEME_KEY = 'yg-theme';
+  const THEME_KEY = 'youxing-theme';
   const root = document.documentElement;
 
   function applyTheme(t) {
@@ -26,8 +26,9 @@
   (function initTheme() {
     let saved = null;
     try { saved = localStorage.getItem(THEME_KEY); } catch (_) {}
-    const sysDark = matchMedia('(prefers-color-scheme: dark)').matches;
-    applyTheme(saved || (sysDark ? 'dark' : 'light'));
+    // 默认暗色：只有老访客手动切过浅色才跟随，其余一律暗色
+    applyTheme(saved === 'light' ? 'light' : 'dark');
+    document.body?.classList.remove('boot-dark');
   })();
 
   function toggleTheme() {
@@ -1033,5 +1034,6 @@
     'background:linear-gradient(90deg,#f45c92,#ffbcd4);color:#fff;padding:4px 8px;border-radius:6px 0 0 6px;font-weight:700',
     'background:#2a1520;color:#ffd9e7;padding:4px 8px;border-radius:0 6px 6px 0');
 })();
+
 
 
