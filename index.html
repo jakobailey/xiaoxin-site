@@ -1,18 +1,29 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#fff5f8" />
+<meta name="theme-color" content="#170c12" />
 <title>游星 · AI Developer / Automation Builder / Cloud Engineer</title>
 <meta name="description" content="游星（xingo008）—— AI Developer / Automation Builder / Cloud Engineer。专注 AI 应用、自动化工作流、云服务器与 API 平台。" />
 <meta property="og:title" content="游星 · AI Developer / Automation Builder / Cloud Engineer" />
 <meta property="og:description" content="专注 AI 应用、自动化工作流、云服务器与 API 平台。持续探索 AI 如何提高效率，打造真正有价值的工具。" />
 <meta property="og:type" content="website" />
+<script>
+/* 首屏防闪白：在 CSS 解析前就定好主题 */
+(function () {
+  var t = 'dark';
+  try {
+    var s = localStorage.getItem('youxing-theme');
+    if (s === 'light' || s === 'dark') t = s;
+  } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffc9dc'/%3E%3Cstop offset='1' stop-color='%23f4568f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='24' r='7' fill='%23fff'/%3E%3Ccircle cx='24' cy='34' r='7' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='40' cy='34' r='7' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='32' cy='42' r='7' fill='%23fff' opacity='.5'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body>
+<body class="boot-dark">
 
 <!-- ============ 载入屏 ============ -->
 <div class="loader" id="loader" aria-hidden="true">
